@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Pookie 💖</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(#ffd6e8,#fff5fa);
+overflow-x:hidden;
+color:#4a2c38;
+}
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+@keyframes float{
+from{transform:translateY(110vh);}
+to{transform:translateY(-120px);}
+}
+.hero{
+text-align:center;
+padding:70px 20px;
+}
+.hero h1{font-size:3rem;color:#ff4f88;}
+.countdown{
+background:white;
+display:inline-block;
+padding:15px 25px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+font-size:1.3rem;
+}
+.timeline{
+width:90%;
+max-width:900px;
+margin:auto;
+padding-bottom:60px;
+}
+.card{
+background:white;
+padding:20px;
+margin:30px 0;
+border-radius:25px;
+box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+.imgbox{
+height:320px;
+border:3px dashed pink;
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+margin:15px 0;
+}
+.imgbox img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.footer{
+text-align:center;
+padding:50px;
+font-size:1.2rem;
+}
+.teddy{
+font-size:50px;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- song.mp3 with your music -->
+<audio autoplay loop controls style="position:fixed;bottom:10px;right:10px;z-index:5;">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+<div class="teddy">🧸🎂🧸</div>
+<h1>Happy Birthday My Pookie 💖</h1>
+<p>Scroll through our story together ✨</p>
+
+<div class="countdown">
+⏳ Birthday Countdown: <span id="timer"></span>
+</div>
+
+<div class="card" style="margin-top:25px;">
+<h2>Letter For You 💌</h2>
+<p> my love ❤️
+
+31st May isn’t just your birthday for me — it’s the day the world got someone who changed my life without even realizing it. You came into my life and made ordinary days feel special, made hard days easier, and gave me memories I never want to lose.
+
+Thank you for being my happiness, my comfort, my safe place, and the person I always look forward to talking to. No matter how many birthdays come and go, I just want you to know that you mean more to me than words can explain.
+
+I know I may not always be perfect, but one thing I’ll always be is grateful that I have you. I hope this year gives you every smile, every success, and every little happiness you deserve because someone as amazing as you deserves the whole world.
+
+Happy Birthday, pookie ❤️🎂
+I love you today, tomorrow, and in all the days after that.
+</p>
+</div>
+</div>
+
+<div class="timeline">
+
+<div class="card"><h2>Chapter 1 🌸</h2><div class="imgbox">
+<img src="D:\web\HTML/ekraone.jpg" style="width:100%;height:100%;object-fit:cover;">
+</div></div><p>
+<div class="card"><h2>Chapter 2 🧸</h2><div class="imgbox">
+<img src="D:\web\HTML/ekratwo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+</div><p>Birthday Girl>😍</p></div>
+<div class="card"><h2>Chapter 3 💕</h2><div class="imgbox">
+<img src="D:\web\HTML/ekrathree.jpg" style="width:100%;height:100%;object-fit:cover;">
+</div><p>Look its you baby</p></div>
+<div class="card"><h2>Chapter 4 ✨</h2><div class="imgbox">
+<img src="D:\web\HTML/ekrafour.jpg" style="width:100%;height:100%;object-fit:cover;">
+</div><p>I am with you</p></div>
+<div class="card"><h2>Chapter 5 🌹</h2><div class="imgbox">
+<img src="D:\web\HTML/ekrafive.jpg" style="width:100%;height:100%;object-fit:cover;">
+</div><p>My baby is always best</p></div>
+
+</div>
+
+<div class="footer">
+You are my favorite story, favorite smile, and favorite person ❤️<br><br>
+Forever yours 🧸💖
+</div>
+
+<script>
+const target = new Date("May 31, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+let now = new Date().getTime();
+let distance = target-now;
+
+if(distance < 0){
+document.getElementById("timer").innerHTML = "IT'S HER DAY 🎂";
+return;
+}
+
+let h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let m = Math.floor((distance%(1000*60*60))/(1000*60));
+let s = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML = h+"h "+m+"m "+s+"s";
+},1000);
+
+const hearts = document.getElementById("hearts");
+for(let i=0;i<25;i++){
+let d=document.createElement("div");
+d.className="heart";
+d.innerHTML=["💖","🌸","🎀","🧸"][Math.floor(Math.random()*4)];
+d.style.left=Math.random()*100+"%";
+d.style.animationDelay=(Math.random()*10)+"s";
+d.style.fontSize=(20+Math.random()*25)+"px";
+hearts.appendChild(d);
+}
+</script>
+
+</body>
+</html>
